@@ -4,9 +4,10 @@ A simple to-do list that runs in the browser, built with plain HTML, CSS, and Ja
 
 ## Features
 
-- Add tasks with a due date (year, month, day)
+- Add tasks with a due date (year, month, day); invalid dates such as `2026-02-30` are rejected
 - Remove tasks
 - Sort tasks by order added, oldest due date, or newest due date
+- Tasks are saved in the browser's `localStorage`, so they survive a page refresh
 - Keyboard flow: press **Enter** to move from the task field to year → month → day, and **Enter** on the day field adds the task
 
 ## Getting started
@@ -20,7 +21,7 @@ That's it. There are no dependencies to install.
 
 1. Type a task in the **Enter a task** field.
 2. Fill in the due date as `YYYY`, `MM`, and `DD`.
-3. Press **Enter** in the day field to add the task.
+3. Click **Add**, or press **Enter** in the day field.
 4. Use the **Sort by** dropdown to reorder the list.
 5. Click **Remove** next to a task to delete it.
 
@@ -32,13 +33,6 @@ All four fields must be filled in before a task is added.
 todo-list/
 ├── index.html   # Page layout: inputs, sort dropdown, task list
 ├── style.css    # Basic styling
-├── script.js    # Task logic: add, remove, sort, display
+├── script.js    # Task logic: add, remove, sort, display, save
 └── README.md
 ```
-
-## Known limitations
-
-- Tasks are stored in memory only, so they are lost when the page is refreshed.
-- The **Add** button does not have a click handler yet; use **Enter** in the day field to add a task.
-- After sorting by date, choosing **Order Added** does not restore the original order.
-- Dates are not validated, so values like month `13` are accepted.
